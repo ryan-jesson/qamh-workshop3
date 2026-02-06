@@ -1,0 +1,276 @@
+Respondent_ID,Stakeholder_Category,Gender,Age_Group,Geographic_Location,MH_Service_Experience,Professional_Role,Q1_Trust_Accuracy,Q2_Access_Benefit,Q3_Personal_Comfort,Q4_Human_Alongside,Q5_Privacy_Concern,Q6_Stigma_Reduction,Q7_Crisis_Harm_Worry,Q8_Mild_Symptoms,Q9_Less_Valuable,Q10_Regulation
+1,Clinical Psychologist,Female,45-59,Major city,Never accessed,Clinical practice,2,4,1,5,5,3,4,3,4,5
+2,Clinical Psychologist,Non-binary,30-44,Major city,Never accessed,Clinical practice,2,4,3,5,4,5,4,4,3,5
+3,Clinical Psychologist,Male,30-44,Major city,Prefer not to say,Clinical practice,2,3,4,5,4,3,4,3,4,5
+4,Clinical Psychologist,Female,30-44,Regional center,Never accessed,Clinical practice,2,4,3,4,4,4,4,5,4,4
+5,Clinical Psychologist,Female,30-44,Major city,Never accessed,Clinical practice,3,4,2,5,4,3,4,3,5,5
+6,Clinical Psychologist,Female,45-59,Major city,Accessed in past,Clinical practice,3,3,1,5,4,4,4,4,5,5
+7,Clinical Psychologist,Female,30-44,Major city,Never accessed,Clinical practice,3,3,1,4,5,4,4,4,4,4
+8,Clinical Psychologist,Male,30-44,Major city,Prefer not to say,Clinical practice,3,4,1,4,4,4,5,3,5,5
+9,Clinical Psychologist,Female,30-44,Major city,Never accessed,Clinical practice,3,3,2,5,4,4,5,4,5,5
+10,Clinical Psychologist,Male,30-44,Major city,Prefer not to say,Clinical practice,2,3,2,5,4,3,5,5,4,5
+11,Clinical Psychologist,Female,45-59,Regional center,Accessed in past,Clinical practice,1,5,3,5,5,3,4,3,4,5
+12,Clinical Psychologist,Non-binary,30-44,Regional center,Never accessed,Clinical practice,3,4,1,5,5,4,4,5,5,5
+13,Clinical Psychologist,Male,30-44,Regional center,Never accessed,Clinical practice,2,3,3,5,4,3,4,2,5,4
+14,Clinical Psychologist,Female,45-59,Regional center,Prefer not to say,Clinical practice,3,4,3,5,5,5,4,4,4,5
+15,Clinical Psychologist,Female,45-59,Major city,Accessed in past,Clinical practice,3,4,2,4,4,3,4,3,4,5
+16,Clinical Psychologist,Female,45-59,Regional center,Accessed in past,Clinical practice,2,5,1,5,5,4,5,4,3,5
+17,Clinical Psychologist,Female,30-44,Major city,Accessed in past,Clinical practice,3,5,3,5,5,4,4,4,5,5
+18,Clinical Psychologist,Female,30-44,Major city,Never accessed,Clinical practice,2,3,2,5,5,4,4,5,5,4
+19,Clinical Psychologist,Female,45-59,Major city,Never accessed,Clinical practice,2,4,2,5,4,5,4,5,4,4
+20,Clinical Psychologist,Female,30-44,Major city,Never accessed,Clinical practice,2,5,3,4,5,4,5,3,3,5
+21,General Practitioner,Male,30-44,Major city,Never accessed,Clinical practice,3,4,2,5,5,3,5,3,4,5
+22,General Practitioner,Male,45-59,Regional center,Never accessed,Clinical practice,3,4,2,4,5,4,5,4,5,5
+23,General Practitioner,Female,45-59,Major city,Prefer not to say,Clinical practice,2,5,3,3,4,3,5,4,4,4
+24,General Practitioner,Female,45-59,Regional center,Prefer not to say,Clinical practice,2,4,3,3,4,4,4,5,4,4
+25,General Practitioner,Female,45-59,Rural/remote,Accessed in past,Clinical practice,4,5,3,4,5,4,5,2,4,5
+26,General Practitioner,Female,45-59,Major city,Prefer not to say,Clinical practice,1,5,2,5,5,3,4,5,4,5
+27,General Practitioner,Male,45-59,Major city,Prefer not to say,Clinical practice,3,4,2,5,4,4,4,4,3,5
+28,General Practitioner,Male,45-59,Regional center,Never accessed,Clinical practice,3,4,2,4,5,3,4,3,4,5
+29,General Practitioner,Male,30-44,Major city,Prefer not to say,Clinical practice,2,4,3,5,5,4,4,4,4,5
+30,General Practitioner,Female,30-44,Major city,Accessed in past,Clinical practice,2,4,3,4,4,4,5,5,4,4
+31,Peer Support Worker,Male,30-44,Regional center,Accessed in past,Peer support/lived experience workforce,2,3,3,4,5,4,4,4,3,5
+32,Peer Support Worker,Male,60+,Major city,Accessed in past,Peer support/lived experience workforce,4,4,5,4,3,4,3,3,5,4
+33,Peer Support Worker,Female,60+,Rural/remote,Currently accessing,Peer support/lived experience workforce,4,5,3,5,5,4,4,4,4,4
+34,Peer Support Worker,Female,60+,Major city,Accessed in past,Peer support/lived experience workforce,4,4,3,4,4,4,3,5,3,4
+35,Peer Support Worker,Female,18-29,Rural/remote,Currently accessing,Peer support/lived experience workforce,3,5,2,4,4,5,4,4,4,4
+36,Peer Support Worker,Female,60+,Major city,Accessed in past,Peer support/lived experience workforce,4,3,2,4,5,3,4,4,5,4
+37,Peer Support Worker,Male,18-29,Major city,Currently accessing,Peer support/lived experience workforce,3,5,2,3,4,3,5,5,4,4
+38,Peer Support Worker,Male,30-44,Major city,Currently accessing,Peer support/lived experience workforce,4,5,2,4,4,3,4,4,4,4
+39,Peer Support Worker,Female,18-29,Regional center,Accessed in past,Peer support/lived experience workforce,3,4,4,5,5,4,5,4,4,5
+40,Peer Support Worker,Male,30-44,Regional center,Accessed in past,Peer support/lived experience workforce,2,4,3,4,5,3,5,4,4,5
+41,Peer Support Worker,Female,60+,Major city,Accessed in past,Peer support/lived experience workforce,4,5,3,4,5,3,4,4,5,5
+42,Peer Support Worker,Female,60+,Major city,Currently accessing,Peer support/lived experience workforce,3,4,3,4,4,4,5,3,4,5
+43,Peer Support Worker,Female,30-44,Major city,Accessed in past,Peer support/lived experience workforce,2,3,3,4,4,3,3,4,5,4
+44,Peer Support Worker,Female,45-59,Major city,Accessed in past,Peer support/lived experience workforce,2,3,4,3,5,3,4,5,4,4
+45,Peer Support Worker,Non-binary,30-44,Major city,Currently accessing,Peer support/lived experience workforce,2,4,1,5,3,3,5,4,4,4
+46,Community Member (rural),Female,45-59,Rural/remote,Accessed in past,NA,4,3,4,5,4,3,3,4,5,4
+47,Community Member (rural),Male,18-29,Rural/remote,Never accessed,NA,3,4,1,3,4,5,3,5,3,5
+48,Community Member (rural),Male,18-29,Rural/remote,Accessed in past,NA,5,3,3,4,4,5,4,4,5,3
+49,Community Member (rural),Female,45-59,Rural/remote,Accessed in past,NA,4,4,5,4,3,5,5,4,3,5
+50,Community Member (rural),Male,30-44,Rural/remote,Accessed in past,NA,3,4,3,4,4,5,5,3,4,5
+51,Community Member (rural),Female,18-29,Rural/remote,Never accessed,NA,4,4,3,5,5,4,3,3,5,5
+52,Community Member (rural),Female,30-44,Rural/remote,Never accessed,NA,2,4,5,5,4,5,5,5,4,4
+53,Community Member (rural),Female,18-29,Rural/remote,Accessed in past,NA,1,5,2,4,4,4,2,4,4,5
+54,Community Member (rural),Female,60+,Rural/remote,Accessed in past,NA,2,4,3,4,3,4,5,5,4,5
+55,Community Member (rural),Male,18-29,Rural/remote,Never accessed,NA,3,5,3,5,3,5,5,3,4,5
+56,Community Member (rural),Female,45-59,Rural/remote,Prefer not to say,NA,3,5,2,4,5,4,5,4,4,4
+57,Community Member (rural),Female,30-44,Rural/remote,Never accessed,NA,4,5,2,4,4,5,2,3,4,5
+58,Community Member (rural),Male,45-59,Rural/remote,Accessed in past,NA,3,5,2,4,3,4,4,4,3,5
+59,Community Member (rural),Male,30-44,Rural/remote,Prefer not to say,NA,4,4,3,3,4,4,4,4,4,5
+60,Community Member (rural),Prefer not to say,30-44,Rural/remote,Accessed in past,NA,4,5,3,4,5,4,3,4,3,5
+61,Community Member (rural),Female,60+,Rural/remote,Accessed in past,NA,3,4,3,3,3,4,3,5,5,4
+62,Community Member (rural),Male,60+,Rural/remote,Accessed in past,NA,3,4,4,4,3,4,4,4,5,3
+63,Community Member (rural),Prefer not to say,60+,Rural/remote,Accessed in past,NA,1,4,1,4,5,5,4,4,2,5
+64,Community Member (rural),Non-binary,30-44,Rural/remote,Currently accessing,NA,3,5,3,3,2,4,5,2,5,4
+65,Community Member (rural),Female,18-29,Rural/remote,Never accessed,NA,2,5,2,4,3,3,3,4,4,4
+66,Community Member (rural),Female,30-44,Rural/remote,Never accessed,NA,3,5,3,4,4,4,4,4,4,5
+67,Community Member (rural),Male,45-59,Rural/remote,Accessed in past,NA,3,5,3,5,3,4,3,4,3,4
+68,Community Member (rural),Male,30-44,Rural/remote,Currently accessing,NA,3,3,3,5,4,4,5,4,4,4
+69,Community Member (rural),Female,60+,Rural/remote,Accessed in past,NA,2,3,3,2,4,2,4,4,4,4
+70,Community Member (rural),Female,30-44,Rural/remote,Never accessed,NA,5,5,4,4,2,5,5,4,5,5
+71,Community Member (rural),Female,60+,Rural/remote,Accessed in past,NA,2,4,3,5,3,5,5,3,3,5
+72,Community Member (rural),Male,45-59,Rural/remote,Currently accessing,NA,2,5,2,3,4,5,5,4,5,5
+73,Community Member (rural),Female,60+,Rural/remote,Never accessed,NA,4,4,1,4,3,4,3,4,4,4
+74,Community Member (rural),Female,30-44,Rural/remote,Accessed in past,NA,2,5,3,4,4,4,5,3,4,5
+75,Community Member (rural),Female,30-44,Rural/remote,Accessed in past,NA,2,3,3,5,4,3,4,3,4,5
+76,Community Member (rural),Female,45-59,Rural/remote,Accessed in past,NA,5,3,2,4,2,4,5,4,4,5
+77,Community Member (rural),Female,18-29,Rural/remote,Accessed in past,NA,4,5,4,3,5,4,3,4,4,4
+78,Community Member (rural),Female,18-29,Rural/remote,Never accessed,NA,2,2,2,4,3,3,5,4,4,4
+79,Community Member (rural),Male,60+,Rural/remote,Never accessed,NA,3,4,1,4,3,5,4,4,4,4
+80,Community Member (rural),Female,45-59,Rural/remote,Never accessed,NA,5,4,4,4,4,4,4,2,3,4
+81,Community Member (rural),Non-binary,18-29,Rural/remote,Prefer not to say,NA,4,4,4,5,4,4,4,3,4,4
+82,Community Member (rural),Male,30-44,Rural/remote,Currently accessing,NA,4,4,1,3,5,5,5,4,3,5
+83,Community Member (rural),Male,30-44,Rural/remote,Accessed in past,NA,4,4,2,5,4,4,4,3,4,5
+84,Community Member (rural),Male,45-59,Rural/remote,Prefer not to say,NA,4,5,2,4,5,5,3,4,4,4
+85,Community Member (rural),Male,30-44,Rural/remote,Accessed in past,NA,3,5,4,4,3,4,5,5,5,4
+86,Community Member (rural),Prefer not to say,30-44,Rural/remote,Accessed in past,NA,3,4,3,4,4,3,5,4,5,4
+87,Community Member (rural),Male,18-29,Rural/remote,Accessed in past,NA,3,4,1,4,3,4,4,3,5,5
+88,Community Member (rural),Male,30-44,Rural/remote,Never accessed,NA,4,3,4,4,4,5,3,5,4,3
+89,Community Member (rural),Male,45-59,Rural/remote,Never accessed,NA,3,5,2,5,4,5,3,4,4,4
+90,Community Member (rural),Male,18-29,Rural/remote,Accessed in past,NA,3,5,3,5,4,4,2,3,4,5
+91,Community Member (rural),Male,60+,Rural/remote,Accessed in past,NA,3,4,2,4,4,5,4,3,5,5
+92,Community Member (rural),Female,30-44,Rural/remote,Never accessed,NA,3,4,2,5,4,2,3,5,5,4
+93,Community Member (rural),Female,30-44,Rural/remote,Prefer not to say,NA,2,4,4,4,2,3,2,5,2,4
+94,Community Member (rural),Male,18-29,Rural/remote,Currently accessing,NA,5,3,4,4,3,4,5,2,4,5
+95,Community Member (rural),Female,30-44,Rural/remote,Never accessed,NA,2,5,2,3,4,5,5,3,5,3
+96,Community Member (rural),Female,60+,Rural/remote,Prefer not to say,NA,3,4,3,4,3,4,4,5,4,5
+97,Community Member (rural),Female,45-59,Rural/remote,Prefer not to say,NA,2,4,2,3,4,4,4,4,3,4
+98,Community Member (rural),Male,45-59,Rural/remote,Prefer not to say,NA,3,4,2,4,4,4,2,4,4,5
+99,Community Member (rural),Female,45-59,Rural/remote,Never accessed,NA,3,5,3,5,2,5,5,4,3,4
+100,Community Member (rural),Non-binary,30-44,Rural/remote,Currently accessing,NA,2,4,2,4,2,3,3,4,4,4
+101,Community Member (rural),Male,45-59,Rural/remote,Accessed in past,NA,3,3,3,5,1,4,4,4,4,3
+102,Community Member (rural),Female,18-29,Rural/remote,Currently accessing,NA,4,4,4,3,3,5,2,3,4,4
+103,Community Member (rural),Male,45-59,Rural/remote,Prefer not to say,NA,3,4,2,4,4,4,5,5,4,4
+104,Community Member (rural),Male,30-44,Rural/remote,Accessed in past,NA,2,5,4,3,4,5,3,4,3,3
+105,Community Member (rural),Female,18-29,Rural/remote,Currently accessing,NA,5,3,2,3,4,4,3,4,4,4
+106,Community Member (rural),Female,30-44,Rural/remote,Currently accessing,NA,3,3,4,5,3,3,4,4,4,3
+107,Community Member (rural),Female,18-29,Rural/remote,Currently accessing,NA,2,3,1,4,4,4,3,3,3,4
+108,Community Member (rural),Male,18-29,Rural/remote,Accessed in past,NA,4,3,5,3,4,4,5,5,4,5
+109,Community Member (rural),Male,30-44,Rural/remote,Never accessed,NA,2,5,2,2,3,4,4,4,4,4
+110,Community Member (rural),Female,60+,Rural/remote,Accessed in past,NA,5,5,2,3,4,5,5,3,3,5
+111,Community Member (rural),Female,30-44,Rural/remote,Currently accessing,NA,3,4,3,4,4,3,4,5,4,5
+112,Community Member (rural),Male,18-29,Rural/remote,Never accessed,NA,4,4,2,3,3,4,5,3,4,5
+113,Community Member (rural),Prefer not to say,45-59,Rural/remote,Accessed in past,NA,1,5,3,4,5,3,4,5,5,4
+114,Community Member (rural),Male,60+,Rural/remote,Never accessed,NA,2,4,4,5,3,3,5,4,4,4
+115,Community Member (rural),Male,30-44,Rural/remote,Accessed in past,NA,4,5,2,3,3,4,3,3,3,5
+116,Community Member (rural),Female,45-59,Rural/remote,Currently accessing,NA,3,4,3,3,4,4,4,5,4,3
+117,Community Member (rural),Female,45-59,Rural/remote,Currently accessing,NA,5,4,1,3,5,4,4,3,4,5
+118,Community Member (rural),Non-binary,18-29,Rural/remote,Never accessed,NA,3,3,4,3,4,3,5,4,3,4
+119,Community Member (rural),Male,60+,Rural/remote,Prefer not to say,NA,3,5,3,4,4,3,5,4,5,5
+120,Community Member (rural),Female,60+,Rural/remote,Accessed in past,NA,4,4,4,4,3,3,4,5,5,5
+121,Community Member (rural),Female,30-44,Rural/remote,Accessed in past,NA,4,4,3,5,3,5,3,4,3,5
+122,Community Member (rural),Prefer not to say,18-29,Rural/remote,Currently accessing,NA,3,4,2,5,4,3,4,3,3,4
+123,Community Member (rural),Male,60+,Rural/remote,Accessed in past,NA,2,5,4,3,4,5,2,4,4,5
+124,Community Member (rural),Male,45-59,Rural/remote,Accessed in past,NA,1,5,1,4,3,5,5,3,3,5
+125,Community Member (rural),Male,45-59,Rural/remote,Currently accessing,NA,3,4,1,3,4,4,3,4,4,4
+126,Community Member (rural),Male,45-59,Rural/remote,Never accessed,NA,2,4,3,5,3,4,4,5,4,4
+127,Community Member (rural),Male,45-59,Rural/remote,Never accessed,NA,5,4,2,4,3,5,3,4,3,4
+128,Community Member (rural),Male,60+,Rural/remote,Accessed in past,NA,2,4,3,4,5,4,3,4,3,5
+129,Community Member (rural),Male,60+,Rural/remote,Never accessed,NA,2,3,4,3,5,3,5,4,5,5
+130,Community Member (rural),Female,60+,Rural/remote,Accessed in past,NA,2,4,3,4,3,4,4,4,5,4
+131,Community Member (rural),Female,45-59,Rural/remote,Accessed in past,NA,3,3,4,4,5,4,4,3,4,4
+132,Community Member (rural),Male,60+,Rural/remote,Currently accessing,NA,2,4,3,5,3,5,3,4,4,5
+133,Community Member (rural),Male,45-59,Rural/remote,Currently accessing,NA,4,5,3,3,4,5,5,5,4,4
+134,Community Member (rural),Female,45-59,Rural/remote,Currently accessing,NA,3,5,3,4,4,3,5,5,4,5
+135,Community Member (rural),Male,18-29,Rural/remote,Currently accessing,NA,3,4,3,5,4,5,4,3,4,5
+136,Community Member (rural),Male,60+,Rural/remote,Accessed in past,NA,3,4,3,3,4,5,5,3,2,4
+137,Community Member (rural),Male,60+,Rural/remote,Never accessed,NA,4,4,3,5,4,4,4,3,5,5
+138,Community Member (rural),Male,45-59,Rural/remote,Accessed in past,NA,2,4,3,4,3,4,5,4,5,5
+139,Community Member (rural),Female,60+,Rural/remote,Accessed in past,NA,4,4,4,4,2,3,2,5,5,4
+140,Community Member (rural),Male,45-59,Rural/remote,Never accessed,NA,4,5,2,4,5,4,4,4,3,3
+141,Community Member (rural),Female,30-44,Rural/remote,Accessed in past,NA,3,4,3,4,3,4,4,4,3,4
+142,Community Member (rural),Female,30-44,Rural/remote,Accessed in past,NA,3,4,4,4,4,3,4,3,2,5
+143,Community Member (rural),Male,30-44,Rural/remote,Currently accessing,NA,2,5,2,3,4,3,4,4,5,3
+144,Community Member (rural),Male,30-44,Rural/remote,Prefer not to say,NA,3,4,1,4,5,5,4,3,4,4
+145,Community Member (rural),Male,18-29,Rural/remote,Accessed in past,NA,3,4,3,4,4,3,4,2,5,5
+146,Community Member (metro),Male,18-29,Major city,Never accessed,NA,2,4,3,4,4,5,4,5,5,4
+147,Community Member (metro),Male,30-44,Major city,Never accessed,NA,4,4,4,4,4,3,4,3,3,5
+148,Community Member (metro),Female,45-59,Major city,Currently accessing,NA,3,4,3,3,4,4,5,4,3,4
+149,Community Member (metro),Female,45-59,Major city,Prefer not to say,NA,3,5,3,3,3,3,3,4,4,5
+150,Community Member (metro),Male,30-44,Major city,Currently accessing,NA,3,3,3,4,4,4,3,5,3,4
+151,Community Member (metro),Female,45-59,Major city,Accessed in past,NA,3,3,4,5,4,2,3,4,4,5
+152,Community Member (metro),Male,45-59,Major city,Prefer not to say,NA,4,2,4,3,5,2,3,3,4,5
+153,Community Member (metro),Male,18-29,Major city,Never accessed,NA,3,4,1,3,4,5,4,4,5,5
+154,Community Member (metro),Male,18-29,Major city,Prefer not to say,NA,3,3,3,4,2,3,5,3,4,5
+155,Community Member (metro),Male,30-44,Major city,Accessed in past,NA,4,4,3,4,5,4,5,4,4,5
+156,Community Member (metro),Prefer not to say,30-44,Major city,Currently accessing,NA,4,3,3,3,5,3,4,5,3,4
+157,Community Member (metro),Female,18-29,Major city,Currently accessing,NA,2,3,3,4,5,4,4,2,5,5
+158,Community Member (metro),Male,30-44,Major city,Currently accessing,NA,4,5,4,4,3,5,5,4,4,5
+159,Community Member (metro),Female,30-44,Major city,Accessed in past,NA,5,4,4,5,4,3,2,4,4,3
+160,Community Member (metro),Female,30-44,Major city,Accessed in past,NA,4,4,1,4,5,2,3,3,3,4
+161,Community Member (metro),Non-binary,30-44,Major city,Currently accessing,NA,2,4,2,4,4,5,2,4,3,5
+162,Community Member (metro),Male,30-44,Major city,Never accessed,NA,3,4,3,4,4,4,3,3,3,3
+163,Community Member (metro),Male,30-44,Major city,Prefer not to say,NA,1,3,4,3,2,3,3,3,4,5
+164,Community Member (metro),Male,45-59,Major city,Currently accessing,NA,5,3,3,5,3,3,5,5,4,4
+165,Community Member (metro),Male,18-29,Major city,Never accessed,NA,5,3,3,3,5,3,2,5,4,5
+166,Community Member (metro),Male,45-59,Major city,Currently accessing,NA,3,3,4,5,5,5,4,4,4,4
+167,Community Member (metro),Female,30-44,Major city,Accessed in past,NA,1,5,3,5,4,3,4,3,4,4
+168,Community Member (metro),Male,45-59,Major city,Currently accessing,NA,2,5,3,4,5,2,4,3,5,5
+169,Community Member (metro),Male,30-44,Major city,Currently accessing,NA,3,5,3,5,3,4,5,5,5,4
+170,Community Member (metro),Male,60+,Major city,Never accessed,NA,2,2,4,4,3,3,4,4,4,4
+171,Community Member (metro),Male,30-44,Major city,Accessed in past,NA,3,5,3,4,3,3,4,4,4,5
+172,Community Member (metro),Male,18-29,Major city,Prefer not to say,NA,3,5,4,4,3,3,3,4,4,4
+173,Community Member (metro),Female,45-59,Major city,Accessed in past,NA,3,5,3,3,5,4,3,4,2,3
+174,Community Member (metro),Male,30-44,Major city,Accessed in past,NA,3,2,2,4,3,2,3,5,4,5
+175,Community Member (metro),Male,30-44,Major city,Accessed in past,NA,2,5,3,4,5,5,4,3,4,4
+176,Community Member (metro),Male,18-29,Major city,Accessed in past,NA,2,4,2,4,4,4,4,3,3,4
+177,Community Member (metro),Female,30-44,Major city,Accessed in past,NA,3,4,3,4,5,3,4,3,4,4
+178,Community Member (metro),Male,30-44,Major city,Accessed in past,NA,3,4,4,4,4,3,3,3,4,4
+179,Community Member (metro),Male,30-44,Major city,Never accessed,NA,4,3,2,4,5,4,3,3,4,4
+180,Community Member (metro),Male,45-59,Major city,Currently accessing,NA,3,4,4,4,3,4,4,4,4,4
+181,Community Member (metro),Female,18-29,Major city,Never accessed,NA,5,5,2,5,5,4,3,4,5,4
+182,Community Member (metro),Male,30-44,Major city,Never accessed,NA,4,4,3,4,4,4,3,3,4,4
+183,Community Member (metro),Female,30-44,Major city,Never accessed,NA,4,4,4,4,5,3,4,4,5,5
+184,Community Member (metro),Female,18-29,Major city,Never accessed,NA,3,4,1,5,3,1,3,5,5,5
+185,Community Member (metro),Male,30-44,Major city,Accessed in past,NA,3,3,2,4,4,5,3,4,3,4
+186,Community Member (metro),Female,45-59,Major city,Currently accessing,NA,5,4,3,5,4,3,3,2,3,4
+187,Community Member (metro),Female,30-44,Major city,Currently accessing,NA,3,2,4,4,4,4,4,5,4,4
+188,Community Member (metro),Male,18-29,Major city,Never accessed,NA,4,5,3,3,4,5,5,4,4,4
+189,Community Member (metro),Male,30-44,Major city,Currently accessing,NA,3,2,3,3,5,5,4,5,4,5
+190,Community Member (metro),Female,18-29,Major city,Currently accessing,NA,3,4,5,4,3,3,4,5,5,4
+191,Community Member (metro),Female,45-59,Major city,Accessed in past,NA,2,4,2,3,5,4,4,5,4,4
+192,Community Member (metro),Prefer not to say,18-29,Major city,Prefer not to say,NA,2,5,4,4,3,5,4,4,3,4
+193,Community Member (metro),Male,30-44,Major city,Prefer not to say,NA,2,4,3,3,5,3,3,4,3,4
+194,Community Member (metro),Female,60+,Major city,Never accessed,NA,4,4,4,4,5,3,5,4,5,5
+195,Community Member (metro),Male,30-44,Major city,Accessed in past,NA,4,4,5,5,5,3,3,3,4,5
+196,Community Member (metro),Female,60+,Major city,Prefer not to say,NA,3,3,4,4,5,4,5,4,3,4
+197,Community Member (metro),Female,18-29,Major city,Currently accessing,NA,3,5,4,4,4,3,4,2,3,5
+198,Community Member (metro),Male,45-59,Major city,Never accessed,NA,3,4,5,4,5,3,2,4,4,5
+199,Community Member (metro),Male,30-44,Major city,Currently accessing,NA,2,3,4,4,4,3,4,5,4,5
+200,Community Member (metro),Male,45-59,Major city,Currently accessing,NA,4,3,2,5,3,4,4,4,5,5
+201,Community Member (metro),Male,18-29,Major city,Currently accessing,NA,4,3,3,4,4,5,4,5,5,3
+202,Community Member (metro),Male,18-29,Major city,Currently accessing,NA,1,4,1,4,3,5,4,4,4,3
+203,Community Member (metro),Female,18-29,Major city,Currently accessing,NA,3,5,3,4,3,3,5,5,4,5
+204,Community Member (metro),Female,45-59,Major city,Never accessed,NA,2,4,4,5,5,4,4,3,4,5
+205,Community Member (metro),Female,45-59,Major city,Never accessed,NA,3,4,3,5,4,4,4,5,3,2
+206,Community Member (metro),Female,45-59,Major city,Currently accessing,NA,2,5,3,5,5,3,4,4,5,4
+207,Community Member (metro),Female,18-29,Major city,Prefer not to say,NA,3,4,3,5,3,4,3,4,5,4
+208,Community Member (metro),Female,45-59,Major city,Accessed in past,NA,3,4,4,3,4,3,4,2,5,3
+209,Community Member (metro),Female,30-44,Major city,Accessed in past,NA,3,3,3,4,5,3,5,4,3,4
+210,Community Member (metro),Male,30-44,Major city,Currently accessing,NA,4,4,2,3,4,2,5,4,5,5
+211,Community Member (metro),Male,18-29,Major city,Accessed in past,NA,4,4,5,5,3,3,4,5,4,4
+212,Community Member (metro),Male,45-59,Major city,Currently accessing,NA,2,4,3,5,4,4,5,5,3,4
+213,Community Member (metro),Male,18-29,Major city,Currently accessing,NA,3,5,4,3,5,5,4,5,4,3
+214,Community Member (metro),Male,30-44,Major city,Currently accessing,NA,4,3,5,4,4,3,5,5,4,5
+215,Community Member (metro),Male,45-59,Major city,Accessed in past,NA,4,4,3,4,4,3,5,3,3,5
+216,Community Member (metro),Female,18-29,Major city,Accessed in past,NA,3,4,2,3,3,5,4,4,3,3
+217,Community Member (metro),Female,30-44,Major city,Accessed in past,NA,3,3,3,3,4,3,5,4,3,4
+218,Community Member (metro),Male,18-29,Major city,Accessed in past,NA,5,3,4,5,5,2,3,4,3,5
+219,Community Member (metro),Male,30-44,Major city,Accessed in past,NA,3,4,3,4,4,4,4,5,4,5
+220,Community Member (metro),Male,30-44,Major city,Accessed in past,NA,5,3,2,4,5,3,4,5,3,5
+221,Community Member (metro),Female,30-44,Major city,Never accessed,NA,4,5,4,3,4,5,5,5,3,4
+222,Community Member (metro),Female,30-44,Major city,Never accessed,NA,5,3,4,5,5,4,5,5,5,3
+223,Community Member (metro),Female,30-44,Major city,Accessed in past,NA,3,4,3,4,3,3,5,4,5,5
+224,Community Member (metro),Male,30-44,Major city,Accessed in past,NA,3,5,4,5,4,3,4,5,3,4
+225,Community Member (metro),Female,45-59,Major city,Accessed in past,NA,3,4,3,5,3,4,4,5,5,4
+226,Community Member (metro),Non-binary,30-44,Major city,Currently accessing,NA,4,4,3,3,3,5,4,4,2,4
+227,Community Member (metro),Male,30-44,Major city,Currently accessing,NA,3,5,2,4,3,4,4,3,5,3
+228,Community Member (metro),Female,30-44,Major city,Never accessed,NA,4,3,4,5,4,3,3,3,5,5
+229,Community Member (metro),Female,30-44,Major city,Currently accessing,NA,4,3,4,4,4,4,5,3,4,5
+230,Community Member (metro),Female,30-44,Major city,Accessed in past,NA,3,4,4,4,4,4,4,3,4,4
+231,Community Member (metro),Male,45-59,Major city,Currently accessing,NA,4,4,5,4,3,4,4,4,3,5
+232,Community Member (metro),Female,30-44,Major city,Accessed in past,NA,3,2,4,4,4,3,2,3,4,3
+233,Community Member (metro),Female,18-29,Major city,Prefer not to say,NA,4,4,4,4,3,3,4,3,4,4
+234,Community Member (metro),Female,30-44,Major city,Currently accessing,NA,3,5,1,4,5,3,4,4,3,4
+235,Community Member (metro),Female,30-44,Major city,Currently accessing,NA,2,3,4,5,3,4,3,4,4,3
+236,Community Member (metro),Female,60+,Major city,Currently accessing,NA,4,4,3,4,4,3,3,4,4,4
+237,Community Member (metro),Prefer not to say,18-29,Major city,Never accessed,NA,3,4,4,3,4,3,4,5,3,5
+238,Community Member (metro),Female,18-29,Major city,Never accessed,NA,3,4,4,4,4,3,4,5,3,4
+239,Community Member (metro),Female,30-44,Major city,Currently accessing,NA,3,4,4,4,5,4,4,5,3,4
+240,Community Member (metro),Female,30-44,Major city,Accessed in past,NA,4,4,4,4,5,4,3,4,5,5
+241,Community Member (metro),Male,45-59,Major city,Currently accessing,NA,2,3,4,5,4,3,4,5,3,4
+242,Community Member (metro),Female,18-29,Major city,Never accessed,NA,2,3,4,5,5,3,5,4,3,4
+243,Community Member (metro),Female,45-59,Major city,Accessed in past,NA,4,3,3,5,2,5,4,4,5,4
+244,Community Member (metro),Female,18-29,Major city,Accessed in past,NA,4,4,1,3,4,2,4,5,4,4
+245,Community Member (metro),Female,45-59,Major city,Accessed in past,NA,3,5,3,4,4,4,4,3,5,4
+246,Mental Health NGO Representative,Male,30-44,Major city,Accessed in past,Policy/advocacy,2,3,2,5,3,5,4,5,5,5
+247,Mental Health NGO Representative,Male,30-44,Major city,Currently accessing,Policy/advocacy,3,4,4,4,4,1,4,4,5,5
+248,Mental Health NGO Representative,Male,45-59,Major city,Accessed in past,Service management/leadership,4,3,3,4,5,4,4,3,4,5
+249,Mental Health NGO Representative,Female,45-59,Major city,Currently accessing,Service management/leadership,4,4,2,3,3,4,4,4,3,4
+250,Mental Health NGO Representative,Female,30-44,Regional center,Currently accessing,Policy/advocacy,1,4,2,5,3,4,4,4,4,4
+251,Mental Health NGO Representative,Male,30-44,Regional center,Never accessed,Policy/advocacy,2,3,2,4,4,4,5,5,4,5
+252,Mental Health NGO Representative,Female,30-44,Major city,Accessed in past,Service management/leadership,2,4,2,5,4,5,5,3,3,5
+253,Mental Health NGO Representative,Male,45-59,Major city,Prefer not to say,Policy/advocacy,4,3,2,5,5,4,3,4,4,4
+254,Mental Health NGO Representative,Male,30-44,Major city,Prefer not to say,Service management/leadership,1,4,1,4,4,4,3,3,5,5
+255,Mental Health NGO Representative,Male,30-44,Major city,Accessed in past,Service management/leadership,3,3,3,3,4,3,4,4,4,4
+256,Mental Health NGO Representative,Male,45-59,Regional center,Accessed in past,Service management/leadership,2,4,4,4,5,5,4,3,5,5
+257,Mental Health NGO Representative,Male,45-59,Major city,Prefer not to say,Service management/leadership,4,5,2,3,4,4,4,4,3,4
+258,Mental Health NGO Representative,Non-binary,30-44,Major city,Accessed in past,Service management/leadership,4,5,3,4,4,5,5,4,4,4
+259,Mental Health NGO Representative,Female,45-59,Major city,Never accessed,Policy/advocacy,3,4,3,5,4,5,4,2,4,4
+260,Mental Health NGO Representative,Female,45-59,Major city,Prefer not to say,Policy/advocacy,1,4,2,4,4,3,4,4,4,4
+261,Lived Experience Advocate,Female,18-29,Major city,Accessed in past,Policy/advocacy,2,5,3,2,4,4,5,4,3,4
+262,Lived Experience Advocate,Male,18-29,Major city,Accessed in past,Policy/advocacy,2,4,2,5,4,3,3,4,5,5
+263,Lived Experience Advocate,Female,18-29,Major city,Accessed in past,Policy/advocacy,2,4,4,5,4,4,4,5,4,4
+264,Lived Experience Advocate,Non-binary,18-29,Regional center,Accessed in past,Policy/advocacy,4,3,4,4,4,4,4,5,5,5
+265,Lived Experience Advocate,Female,30-44,Major city,Accessed in past,Policy/advocacy,2,4,2,4,4,4,5,4,3,5
+266,Lived Experience Advocate,Female,60+,Major city,Accessed in past,Policy/advocacy,4,5,3,4,3,5,3,4,3,4
+267,Lived Experience Advocate,Female,60+,Major city,Accessed in past,Policy/advocacy,4,5,4,3,4,5,3,3,5,4
+268,Lived Experience Advocate,Non-binary,45-59,Regional center,Accessed in past,Policy/advocacy,2,3,4,3,4,5,4,4,4,5
+269,Lived Experience Advocate,Male,30-44,Major city,Currently accessing,Policy/advocacy,3,3,3,4,5,4,5,4,4,5
+270,Lived Experience Advocate,Male,18-29,Regional center,Accessed in past,Policy/advocacy,3,5,4,4,4,4,5,4,4,5
+271,Lived Experience Advocate,Female,30-44,Major city,Currently accessing,Policy/advocacy,3,3,2,4,4,4,4,4,3,5
+272,Lived Experience Advocate,Male,45-59,Regional center,Currently accessing,Policy/advocacy,4,5,3,5,4,4,5,5,4,3
+273,Lived Experience Advocate,Female,45-59,Rural/remote,Currently accessing,Policy/advocacy,3,4,2,4,5,4,3,3,4,4
+274,Lived Experience Advocate,Male,30-44,Regional center,Currently accessing,Policy/advocacy,3,3,4,5,5,3,5,3,4,4
+275,Lived Experience Advocate,Female,30-44,Regional center,Currently accessing,Policy/advocacy,2,4,2,4,4,5,3,4,3,5

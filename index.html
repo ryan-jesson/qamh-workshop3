@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QAMH Workshop 3: AI Policy Submission Activity</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #fff5d9;
+            color: #182241;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background-color: #182241;
+            padding: 30px 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h1 {
+            color: #fff5d9;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .sidebar .subtitle {
+            color: #d57237;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .nav-item {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            color: #fff5d9;
+            display: flex;
+            align-items: center;
+            font-size: 0.95em;
+        }
+
+        .nav-item:hover {
+            background-color: #546c7d;
+        }
+
+        .nav-item.active {
+            background-color: #d57237;
+            font-weight: 600;
+        }
+
+        .nav-item .step-number {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #546c7d;
+            color: #fff5d9;
+            text-align: center;
+            line-height: 24px;
+            margin-right: 10px;
+            font-size: 0.85em;
+            flex-shrink: 0;
+        }
+
+        .nav-item.active .step-number {
+            background-color: #182241;
+        }
+
+        .nav-item.completed .step-number {
+            background-color: #d57237;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 40px 60px;
+            flex: 1;
+            max-width: 1000px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #182241;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #d57237;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #182241;
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #182241;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* Prompt Box */
+        .prompt-box {
+            background-color: #fff5d9;
+            border: 2px solid #546c7d;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .prompt-box h4 {
+            color: #d57237;
+            font-size: 1.1em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .prompt-box h4::before {
+            content: "💬";
+            margin-right: 8px;
+        }
+
+        .prompt-text {
+            background-color: white;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            color: #182241;
+            border-left: 4px solid #d57237;
+            margin-bottom: 10px;
+        }
+
+        .copy-btn {
+            background-color: #546c7d;
+            color: #fff5d9;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background-color: #182241;
+        }
+
+        .copy-btn:active {
+            background-color: #d57237;
+        }
+
+        /* Download Button */
+        .download-btn {
+            display: inline-block;
+            background-color: #d57237;
+            color: #fff5d9;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 10px 10px 10px 0;
+            transition: background-color 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background-color: #182241;
+        }
+
+        /* Info Box */
+        .info-box {
+            background-color: #546c7d;
+            color: #fff5d9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .info-box h4 {
+            margin-bottom: 10px;
+            color: #fff5d9;
+        }
+
+        /* Government Brief Box */
+        .govt-brief {
+            background-color: #fff;
+            border: 2px solid #182241;
+            border-radius: 2px;
+            padding: 30px 30px 25px 30px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .govt-brief::before {
+            content: "QUEENSLAND GOVERNMENT — CONSULTATION BRIEF";
+            display: block;
+            background-color: #182241;
+            color: #fff5d9;
+            font-size: 0.75em;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 8px 30px;
+            margin: -30px -30px 20px -30px;
+        }
+
+        .govt-brief h4 {
+            color: #182241;
+            font-size: 1.15em;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .govt-brief p {
+            color: #333;
+            font-size: 0.95em;
+            margin-bottom: 12px;
+        }
+
+        .govt-brief ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .govt-brief li {
+            color: #333;
+            font-size: 0.95em;
+            margin-bottom: 6px;
+        }
+
+        .govt-brief .brief-footer {
+            border-top: 1px solid #ccc;
+            margin-top: 18px;
+            padding-top: 12px;
+            font-size: 0.85em;
+            color: #546c7d;
+            font-style: italic;
+        }
+
+        /* Section Divider */
+        .section-divider {
+            height: 3px;
+            background: linear-gradient(to right, #d57237, #546c7d);
+            margin: 30px 0;
+            border-radius: 2px;
+        }
+
+        /* Enhanced Prompt Reveal */
+        .enhanced-prompt-toggle {
+            background-color: #d57237;
+            color: #fff5d9;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease;
+            margin-left: 8px;
+        }
+
+        .enhanced-prompt-toggle:hover {
+            background-color: #182241;
+        }
+
+        .enhanced-prompt-reveal {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, margin 0.3s ease, padding 0.3s ease;
+            background-color: #fff;
+            border: 2px dashed #d57237;
+            border-radius: 8px;
+            margin-top: 0;
+            padding: 0 20px;
+        }
+
+        .enhanced-prompt-reveal.visible {
+            max-height: 2000px;
+            margin-top: 15px;
+            padding: 20px;
+        }
+
+        .enhanced-prompt-reveal h4 {
+            color: #d57237;
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+
+        .exploration-note {
+            background-color: #fff;
+            border-left: 4px solid #d57237;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .exploration-note strong {
+            color: #d57237;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <h1>QAMH Workshop 3</h1>
+            <div class="subtitle">AI Policy Submission Activity</div>
+            
+            <div class="nav-item active" data-tab="tab1">
+                <span class="step-number">1</span>
+                <span>Getting Started</span>
+            </div>
+            <div class="nav-item" data-tab="tab2">
+                <span class="step-number">2</span>
+                <span>Background & Evidence</span>
+            </div>
+            <div class="nav-item" data-tab="tab3">
+                <span class="step-number">3</span>
+                <span>Survey & Sample</span>
+            </div>
+            <div class="nav-item" data-tab="tab4">
+                <span class="step-number">4</span>
+                <span>Exploring the Data</span>
+            </div>
+            <div class="nav-item" data-tab="tab5">
+                <span class="step-number">5</span>
+                <span>Key Findings</span>
+            </div>
+            <div class="nav-item" data-tab="tab6">
+                <span class="step-number">6</span>
+                <span>Recommendations</span>
+            </div>
+            <div class="nav-item" data-tab="tab7">
+                <span class="step-number">7</span>
+                <span>Formatting</span>
+            </div>
+            <div class="nav-item" data-tab="tab8">
+                <span class="step-number">8</span>
+                <span>Bonus Activities</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Tab 1: Getting Started -->
+            <div class="tab-content active" id="tab1">
+                <h2>Getting Started</h2>
+
+                <p>Welcome to Workshop 3! Today you'll be preparing a policy submission in response to a Queensland Government consultation. Read the brief below to understand what's being asked, then use ChatGPT to help you build your response.</p>
+
+                <div class="govt-brief">
+                    <h4>Call for Submissions: Use of AI Chatbots in Mental Health Support</h4>
+                    <p>The Queensland Government is conducting a review into whether AI-powered chatbots should be approved for use as mental health therapy and support tools within the state. As part of this review, the Department of Health is inviting submissions from mental health sector organisations.</p>
+                    <p>Submissions should gather and present <strong>perceptions from various stakeholders</strong> on the appropriateness, risks, benefits, and governance requirements for AI chatbot use in mental health support. The Government is particularly interested in submissions that draw on both existing research evidence and direct consultation with stakeholders across the sector.</p>
+                    <p>Submissions should address the following:</p>
+                    <ul>
+                        <li><strong>Background & Existing Evidence</strong> — a summary of current research on AI chatbots in mental health</li>
+                        <li><strong>Survey & Sample Characteristics</strong> — a description of any stakeholder consultation undertaken</li>
+                        <li><strong>Key Findings & Themes</strong> — what stakeholders reported about the use of AI in mental health</li>
+                        <li><strong>Policy Recommendations</strong> — specific recommendations for government consideration</li>
+                        <li><strong>Conclusion</strong> — the organisation's overall position</li>
+                    </ul>
+                    <div class="brief-footer">Submissions close 30 June 2026. Direct enquiries to the Office of Health Innovation.</div>
+                </div>
+
+                <p>Your job is to prepare QAMH's submission in response to this brief. You'll work through each section step by step, using ChatGPT to help with research, data analysis, and drafting.</p>
+
+                <div class="section-divider"></div>
+
+                <h3>Step 1: Set Your Context</h3>
+                <p>Open a new conversation with ChatGPT and start by setting the context for your work.</p>
+
+                <div class="prompt-box">
+                    <h4>Context-Setting Prompt</h4>
+                    <div class="prompt-text">
+I'm preparing a policy submission for the Queensland Government about AI chatbots in mental health support. I'll be gathering background evidence, analyzing stakeholder consultation data, and developing evidence-based recommendations. Please help me work through this systematically.
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                        <button class="enhanced-prompt-toggle" onclick="toggleEnhancedPrompt(this)">Try a Better Prompt</button>
+                    </div>
+
+                    <div class="enhanced-prompt-reveal" id="enhanced-prompt-1">
+                        <h4>Enhanced Version — Using Workshop 2 Techniques</h4>
+                        <p style="font-size: 0.9em; color: #546c7d; margin-bottom: 10px;">This version assigns a role, provides the briefing as context, and specifies the desired output format.</p>
+                        <div class="prompt-text">
+You are a policy analyst specialising in digital health and mental health service delivery in the Australian context. You have experience preparing government submissions on behalf of peak bodies in the mental health sector.
+
+I'm working on behalf of QAMH (Queensland Alliance for Mental Health) to prepare a policy submission in response to the following government consultation brief:
+
+---
+
+The Queensland Government is conducting a review into whether AI-powered chatbots should be approved for use as mental health therapy and support tools. The Department of Health is inviting submissions from mental health sector organisations. Submissions should gather and present perceptions from various stakeholders on the appropriateness, risks, benefits, and governance requirements for AI chatbot use in mental health support, drawing on both existing research evidence and direct stakeholder consultation.
+
+The submission should address: (1) Background & Existing Evidence, (2) Survey & Sample Characteristics, (3) Key Findings & Themes, (4) Policy Recommendations, and (5) Conclusion.
+
+---
+
+I'll be working through each section step by step — conducting desktop research, analysing survey data from 275 Queensland stakeholders, and developing recommendations. Please help me work through this systematically, and maintain a professional, evidence-based tone appropriate for a government submission throughout.
+                        </div>
+                        <button class="copy-btn" onclick="copyPrompt(this)" style="margin-top: 10px;">Copy Enhanced Prompt</button>
+                    </div>
+                </div>
+
+                <p>Once you've set the context, move on to the next tab to begin your desktop research.</p>
+
+                <div class="exploration-note">
+                    <strong>A note on the prompts in this guide:</strong> Each section includes example prompts to get you moving quickly. These are simple starting points — they'll work, but you can make them better. Think back to what you learned in Workshop 2: assigning a role, providing relevant context, and being specific about the output you want can all lead to stronger results. Feel free to enhance any prompt in this guide using those techniques.
+                </div>
+            </div>
+
+            <!-- Tab 2: Background & Evidence -->
+            <div class="tab-content" id="tab2">
+                <h2>Background & Existing Evidence</h2>
+                
+                <p>Every good policy submission starts with a review of existing evidence. You'll use ChatGPT's web search capabilities to find high-quality research.</p>
+
+                <h3>Phase 1: Search for Evidence</h3>
+                
+                <div class="prompt-box">
+                    <h4>Web Search Prompt</h4>
+                    <div class="prompt-text">
+I'm looking for high-quality published evidence about the effectiveness of AI chatbots in providing mental health support. Ideally meta-analyses or systematic reviews. Can you search the web and see what you can find?
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <p><strong>What to do:</strong></p>
+                <ol>
+                    <li>Paste the prompt into your ChatGPT conversation</li>
+                    <li>Review the search results</li>
+                    <li>Click on a link to a promising paper</li>
+                    <li>Download the PDF if available</li>
+                    <li>Upload the PDF back into your ChatGPT conversation</li>
+                </ol>
+
+                <div class="section-divider"></div>
+
+                <h3>Phase 2: Summarize the Evidence</h3>
+
+                <div class="prompt-box">
+                    <h4>Summary Prompt</h4>
+                    <div class="prompt-text">
+Summarize the key findings from this paper that would be relevant for a policy brief background section. Focus on: evidence of effectiveness, identified risks or limitations, and implementation considerations.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3>Phase 3: Draft Your Background Section</h3>
+
+                <div class="prompt-box">
+                    <h4>Drafting Prompt</h4>
+                    <div class="prompt-text">
+Draft a background section for my policy submission (approximately half a page) that introduces the topic of AI chatbots in mental health and summarizes what the research evidence tells us.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <p><strong>Expected output:</strong> A draft background section (~250 words) that grounds your submission in research evidence.</p>
+
+                <div class="section-divider"></div>
+
+                <h3>Saving Your Work</h3>
+
+                <p>As you draft each section with ChatGPT, it's important to save your work as you go. We've prepared a simple template file where you can collect all your drafted content in one place. This will make the final compilation step much easier and means you won't lose any of your work.</p>
+
+                <p><strong>Here's what to do:</strong></p>
+                <ol>
+                    <li>Download the template file below</li>
+                    <li>Open it in <strong>Notepad</strong> (Windows) or <strong>TextEdit</strong> (Mac — make sure it's set to <em>Plain Text</em> mode via Format > Make Plain Text)</li>
+                    <li>After each section you draft with ChatGPT, copy the content and paste it under the appropriate heading</li>
+                    <li>Keep the <strong>#</strong> symbols at the start of each heading — these help ChatGPT format your final document later</li>
+                </ol>
+
+                <div style="margin: 25px 0;">
+                    <a href="submission_content.txt" class="download-btn" download>📄 Download Submission Template</a>
+                </div>
+
+                <p>After you paste in your background section, your file should start to look something like this:</p>
+
+                <div class="prompt-box">
+                    <h4 style="margin-bottom: 8px;">Example: What Your File Should Look Like</h4>
+                    <div class="prompt-text" style="font-family: 'Courier New', monospace; font-size: 0.9em; white-space: pre-line; line-height: 1.7;">
+# Background
+
+The use of AI-powered chatbots in mental health support has grown significantly in recent years. A 2024 systematic review by Smith et al. found moderate evidence that chatbot-based interventions can reduce symptoms of mild to moderate anxiety...
+
+[Your drafted paragraphs would continue here]
+
+
+# Consultation Information
+
+[Paste your drafted content here]
+
+
+# Key Findings and Themes
+
+[Paste your drafted content here]
+                    </div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <button class="enhanced-prompt-toggle" onclick="toggleExplainer(this)" style="margin-left: 0;">Why are we doing this?</button>
+
+                    <div class="enhanced-prompt-reveal" id="why-text-files">
+                        <h4>Why Text Files and Markdown?</h4>
+                        <p>Saving your content as plain text with simple formatting markers (rather than in Word) makes the final document formatting much easier and more reliable. When we get to the compilation step, ChatGPT will be able to see the clear structure markers (the # symbols) and apply professional formatting perfectly.</p>
+                        <p><strong>What is markdown?</strong> Markdown is a simple way to add formatting to plain text using symbols. For example, <code>#</code> creates a main heading, <code>##</code> creates a subheading. It's widely used because it's easy to read and write, and many tools (including ChatGPT) understand it perfectly. You don't need to learn markdown — we've set it up for you in the template file!</p>
+                        <p>By keeping your drafted content in this format as you go, you're setting yourself up for a smooth, professional final document at the end. Think of it as organising your ingredients before cooking — everything will come together much more easily!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Survey & Sample -->
+            <div class="tab-content" id="tab3">
+                <h2>The Survey & Sample Characteristics</h2>
+
+                <p>As part of preparing this policy submission, QAMH conducted a consultation survey to capture the views of key stakeholders across Queensland. The dataset you'll be working with contains responses from 275 participants — including clinicians, community members, peer workers, and NGO representatives — who shared their perspectives on AI chatbots in mental health support.</p>
+
+                <p>Download the survey data below, then upload it to your ChatGPT conversation to begin exploring what stakeholders had to say.</p>
+
+                <div class="exploration-note" style="border-left-color: #546c7d;">
+                    <strong>Please note:</strong> This dataset is entirely fictitious and was simulated solely for the purpose of this learning activity. It does not represent real survey responses or real individuals.
+                </div>
+
+                <div style="margin: 30px 0;">
+                    <a href="mental_health_ai_survey_data.csv" class="download-btn" download>📊 Download Survey Data (CSV)</a>
+                </div>
+
+                <div class="prompt-box">
+                    <h4 style="margin-bottom: 8px;">Survey Questions</h4>
+                    <div class="prompt-text" id="survey-questions-text" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+<strong>Q1:</strong> I trust AI chatbots to provide accurate mental health information<br>
+<strong>Q2:</strong> AI chatbots could be helpful for people who cannot access face-to-face services<br>
+<strong>Q3:</strong> I would feel comfortable using an AI chatbot to discuss my own mental health concerns<br>
+<strong>Q4:</strong> AI chatbots should only be used alongside human professionals, not as replacements<br>
+<strong>Q5:</strong> I am concerned about privacy and data security<br>
+<strong>Q6:</strong> AI chatbots could reduce stigma by providing anonymous support<br>
+<strong>Q7:</strong> I worry that AI chatbots might give harmful advice in a mental health crisis<br>
+<strong>Q8:</strong> AI chatbots could help people learn to manage mild anxiety or stress<br>
+<strong>Q9:</strong> Mental health support from AI chatbots would be less valuable than from a human<br>
+<strong>Q10:</strong> The government should regulate AI chatbots used for mental health support<br>
+<br>
+<em>Respondents rated their agreement with each statement on a 5-point Likert scale (1 = Strongly Disagree, 5 = Strongly Agree).</em>
+                    </div>
+                    <button class="copy-btn" onclick="copySurveyQuestions()">Copy Questions</button>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3>Phase 1: Upload and Orient</h3>
+                <p><strong>What to do:</strong></p>
+                <ol>
+                    <li>Upload the CSV file to your ChatGPT conversation</li>
+                    <li>Ask ChatGPT to describe the sample</li>
+                </ol>
+
+                <div class="prompt-box">
+                    <h4>Orientation Prompt</h4>
+                    <div class="prompt-text">
+I've uploaded survey data we collected from Queensland stakeholders. Can you tell me about the sample? How many people responded, from which stakeholder groups, and what were the key demographic characteristics?
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <h3>Optional: Create Summary Tables</h3>
+                <div class="prompt-box">
+                    <h4>Additional Prompts (Optional)</h4>
+                    <div class="prompt-text">
+Create a summary table showing the breakdown by stakeholder category.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="prompt-box">
+                    <div class="prompt-text">
+What's the geographic distribution of respondents?
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3>Phase 2: Draft Survey Introduction</h3>
+
+                <div class="prompt-box">
+                    <h4>Drafting Prompt</h4>
+                    <div class="prompt-text">
+Draft a brief section introducing this survey for my policy submission. Describe the consultation approach, sample size and composition, and the types of questions asked.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <p><strong>Expected output:</strong> Survey methods section (~150-200 words) + optional summary table</p>
+
+                <div class="exploration-note">
+                    <strong>💾 Don't forget to save!</strong> Copy your drafted consultation information section and paste it under the <strong># Consultation Information</strong> heading in your submission template text file.
+                </div>
+            </div>
+
+            <!-- Tab 4: Exploring the Data -->
+            <div class="tab-content" id="tab4">
+                <h2>Exploring the Data</h2>
+                
+                <p>This is where the real exploration happens. You'll ask ChatGPT to analyze patterns, create visualizations, and help you understand what the data reveals.</p>
+
+                <div class="exploration-note">
+                    <strong>Important:</strong> The prompts below are suggestions to get you started. You're strongly encouraged to explore more broadly based on what interests you or what patterns you notice!
+                </div>
+
+                <h3>Phase A: Basic Comparisons</h3>
+                <p>Start by getting a sense of overall responses and key group differences.</p>
+
+                <div class="prompt-box">
+                    <h4>Suggested Prompts</h4>
+                    <div class="prompt-text">
+What are the mean responses for each question across all respondents?
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="prompt-box">
+                    <div class="prompt-text">
+Create a table comparing mean responses between rural and metropolitan community members.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="prompt-box">
+                    <div class="prompt-text">
+Which stakeholder groups show the highest/lowest ratings on Q2 (access benefits)?
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3>Phase B: Visual Exploration</h3>
+                <p>Create charts and figures that make patterns visible.</p>
+
+                <div class="prompt-box">
+                    <h4>Suggested Prompts</h4>
+                    <div class="prompt-text">
+Create a bar chart comparing Q2 (access benefits) across all stakeholder categories.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="prompt-box">
+                    <div class="prompt-text">
+Visualize responses to Q4, Q7, and Q10 (the governance/safety questions) across professional vs. community stakeholders.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="exploration-note" style="border-left-color: #182241; padding: 20px;">
+                    <strong style="color: #182241; font-size: 1.1em;">💡 Did You Know?</strong>
+                    <p style="margin-top: 10px;">ChatGPT can <strong>see images</strong> and work with visual information. Instead of describing a chart you want in detail, you can simply show it an example and ask it to recreate something similar with your data. This can be a much faster way to get the visualisation you're after.</p>
+                    <p>Try uploading this example figure alongside your data. You can also take a screenshot of any chart or figure you'd like to recreate — on a PC, press <strong>Windows + Shift + S</strong> to capture a selection of your screen, then paste it directly into the ChatGPT chat with <strong>Ctrl + V</strong>.</p>
+                    <img src="fig1.png" alt="Example figure for recreation" style="max-width: 100%; border: 1px solid #ccc; border-radius: 6px; margin: 15px 0;">
+                    <div class="prompt-box" style="margin-bottom: 0;">
+                        <h4>Image-Based Prompt</h4>
+                        <div class="prompt-text">
+I want to recreate this figure using our survey data.
+                        </div>
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                    </div>
+                </div>
+
+                <div style="background-color: #fff; color: #182241; border: 3px solid #d57237; border-radius: 8px; padding: 20px; margin: 20px 0;">
+                    <h4 style="color: #182241; font-size: 1.2em; margin-bottom: 10px;">🎨 Getting More from Your Visualisations</h4>
+                    <p>ChatGPT can produce many different types of figures and charts — bar charts, heatmaps, grouped comparisons, diverging scales, and more. You can customise the appearance by asking for specific colours, labels, or styles.</p>
+                    <p>Not sure what type of chart would work best? Try asking: <em>"What visualisation would best show the differences between stakeholder groups for this data?"</em> — and see what it suggests. Experiment with different approaches!</p>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3>Phase C: Pattern Identification</h3>
+                <p>Now shift from "make this chart" to "what do you notice?" Let ChatGPT help you identify the story in the data.</p>
+
+                <div class="prompt-box">
+                    <h4>Suggested Prompts</h4>
+                    <div class="prompt-text">
+What are the most striking differences between stakeholder groups in this data?
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="prompt-box">
+                    <div class="prompt-text">
+Where do we see consensus across different groups, and where is there divergence?
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="prompt-box">
+                    <div class="prompt-text">
+Are there any surprising or counterintuitive patterns in how different groups responded?
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="exploration-note">
+                    <strong>Keep exploring!</strong> Follow your curiosity. If something seems interesting, dig deeper. Ask follow-up questions. Create more visualizations. This is your data playground.
+                </div>
+
+                <p><strong>What you're building:</strong> 2-4 figures/tables and a growing understanding of what stakeholders think and why.</p>
+            </div>
+
+            <!-- Tab 5: Key Findings -->
+            <div class="tab-content" id="tab5">
+                <h2>Key Findings & Themes</h2>
+                
+                <p>Now it's time to synthesize your exploration into clear, reportable insights.</p>
+
+                <h3>Phase 1: Identify Core Insights</h3>
+
+                <div class="prompt-box">
+                    <h4>Synthesis Prompt</h4>
+                    <div class="prompt-text">
+Based on the patterns we've explored, what are the 3-5 most important findings I should highlight in my policy submission?
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="prompt-box">
+                    <h4>Evidence Check</h4>
+                    <div class="prompt-text">
+For each finding, what's the evidence from the data? Can you point to specific patterns or numbers that support it?
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3>Phase 2: Draft Findings Section</h3>
+
+                <div class="prompt-box">
+                    <h4>Drafting Prompt</h4>
+                    <div class="prompt-text">
+Draft a "Key Findings" section for my submission (approximately 300-400 words) that presents these insights clearly. Include specific data points and reference the figures we created.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <p><strong>Expected output:</strong> Key Findings section (~300-400 words) with embedded references to your generated figures.</p>
+
+                <div class="info-box">
+                    <h4>Writing Tip</h4>
+                    <p>Good findings sections tell a story. They don't just list numbers—they interpret what those numbers mean for policy decisions.</p>
+                </div>
+
+                <div class="exploration-note">
+                    <strong>💾 Don't forget to save!</strong> Copy your drafted key findings section and paste it under the <strong># Key Findings and Themes</strong> heading in your submission template text file.
+                </div>
+            </div>
+
+            <!-- Tab 6: Recommendations -->
+            <div class="tab-content" id="tab6">
+                <h2>Policy Recommendations</h2>
+                
+                <p>This is where you move from "what did we learn?" to "what should we do about it?"</p>
+
+                <h3>Phase 1: Brainstorming</h3>
+
+                <div class="prompt-box">
+                    <h4>Brainstorming Prompt</h4>
+                    <div class="prompt-text">
+Given these findings about stakeholder views, what policy recommendations would be appropriate for Queensland? Consider: conditions for approval, safeguards needed, appropriate vs. inappropriate use cases, and governance mechanisms.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="prompt-box">
+                    <h4>Challenge Prompt</h4>
+                    <div class="prompt-text">
+What concerns from the data need to be addressed through policy? What opportunities should be leveraged?
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3>Phase 2: Organize Recommendations</h3>
+
+                <div class="prompt-box">
+                    <h4>Organization Prompt</h4>
+                    <div class="prompt-text">
+Organize these ideas into 4-6 clear, actionable recommendations that QAMH could present to government.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3>Phase 3: Draft Recommendations Section</h3>
+
+                <div class="prompt-box">
+                    <h4>Drafting Prompt</h4>
+                    <div class="prompt-text">
+Draft a "Recommendations" section for my submission (approximately 300-350 words) that presents QAMH's position on AI chatbot approval. Be specific about conditions, safeguards, and implementation considerations.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <p><strong>Expected output:</strong> Recommendations section (~300-350 words) with 4-6 specific, actionable policy recommendations.</p>
+
+                <div class="exploration-note">
+                    <strong>💾 Don't forget to save!</strong> Copy your drafted recommendations section and paste it under the <strong># Policy Recommendations</strong> heading in your submission template text file.
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3>Phase 4: Draft Your Conclusion</h3>
+
+                <div class="prompt-box">
+                    <h4>Conclusion Prompt</h4>
+                    <div class="prompt-text">
+Draft a brief conclusion (100-150 words) that summarizes QAMH's overall position and the basis for our recommendations.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <p><strong>Expected output:</strong> A concise conclusion that ties together your key findings and recommendations.</p>
+
+                <div class="exploration-note">
+                    <strong>💾 Don't forget to save!</strong> Copy your drafted conclusion and paste it under the <strong># Conclusion</strong> heading in your submission template text file.
+                </div>
+            </div>
+
+            <!-- Tab 7: Formatting Your Submission -->
+            <div class="tab-content" id="tab7">
+                <h2>Formatting Your Submission</h2>
+
+                <p>You've drafted all your content and saved it in your text file with markdown formatting. Now it's time to transform it into a professionally formatted Word document using the QAMH template.</p>
+
+                <h3>Step 1: What You'll Need</h3>
+
+                <p>You'll need two files for this step. Download the QAMH template below, and make sure you have your completed text file ready.</p>
+
+                <div style="margin: 25px 0;">
+                    <a href="qamh_template_format.docx" class="download-btn" download>📋 Download QAMH Template</a>
+                </div>
+
+                <div class="exploration-note">
+                    <strong>Your text file:</strong> This is the <code>submission_content.txt</code> file you downloaded in Tab 2 and have been pasting your drafted content into. You should be able to find it in your Downloads folder (or wherever you saved it).
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3>Step 2: Prepare Your Files</h3>
+
+                <p>Before proceeding, check that your text file is complete:</p>
+                <ul>
+                    <li>You should have content pasted under <strong># Background</strong></li>
+                    <li>You should have content pasted under <strong># Consultation Information</strong></li>
+                    <li>You should have content pasted under <strong># Key Findings and Themes</strong></li>
+                    <li>You should have content pasted under <strong># Policy Recommendations</strong></li>
+                    <li>You should have content pasted under <strong># Conclusion</strong></li>
+                </ul>
+
+                <p>If any sections are still showing "[Paste your drafted content here]", go back to the relevant tab and complete that section before continuing.</p>
+
+                <div class="section-divider"></div>
+
+                <h3>Step 3: Apply Professional Formatting</h3>
+
+                <p>Now you'll use ChatGPT to combine your content with the QAMH template into a polished Word document. Follow these steps:</p>
+                <ol>
+                    <li>Save your text file (if you haven't already)</li>
+                    <li>Return to your ChatGPT conversation</li>
+                    <li>Upload <strong>both files</strong>: your text file AND the QAMH template</li>
+                    <li>Use the prompt below</li>
+                </ol>
+
+                <div class="prompt-box">
+                    <h4>Formatting Prompt</h4>
+                    <div class="prompt-text">
+I've attached my content with markdown formatting (# = Level 1, ## = Level 2, ### = Level 3) and the QAMH template.
+
+Create a Word document that:
+- Keeps the template's title page image
+- Applies template styles to my content:
+  - Level 1 style to all # headings
+  - Level 2 style to all ## headings
+  - Level 3 style to all ### headings
+  - Body text style for all paragraphs
+- Maintains the header throughout
+
+CRITICAL - SPACING:
+Ignore any blank lines in my markdown file. Apply spacing ONLY according to the template's style definitions. The template's styles already define proper spacing before/after headings and between paragraphs. Do not add extra paragraph breaks or spacing beyond what the template styles specify.
+
+The markdown # symbols tell you which style to apply - nothing more. All spacing should come from the template styles themselves.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3>Step 4: Download and Review</h3>
+
+                <p>ChatGPT will generate your formatted Word document. Download it and review the formatting. You may need to make minor adjustments — like checking page breaks, tweaking spacing, or adding figures — but the heavy lifting is done!</p>
+
+                <div class="info-box">
+                    <h4>Look at What You've Accomplished!</h4>
+                    <p>In a single session, you've used AI to:</p>
+                    <ul>
+                        <li>Conduct a desktop literature review using web search</li>
+                        <li>Analyse quantitative survey data from 275 stakeholders</li>
+                        <li>Create data visualisations and identify patterns</li>
+                        <li>Synthesise findings into clear, reportable themes</li>
+                        <li>Develop evidence-based policy recommendations</li>
+                        <li>Draft a complete professional document</li>
+                        <li>Apply branded formatting using a Word template</li>
+                    </ul>
+                    <p><strong>From raw data to a professionally formatted government submission — all with AI partnership.</strong></p>
+                </div>
+
+                <p>If you have time, move on to the bonus activities to explore even more ways to communicate your findings.</p>
+
+                <div class="section-divider"></div>
+
+                <div style="margin-top: 15px;">
+                    <button class="enhanced-prompt-toggle" onclick="toggleExplainer(this)" style="margin-left: 0; font-size: 1em; padding: 10px 20px;">Want to Try Something Cool?</button>
+
+                    <div class="enhanced-prompt-reveal" id="bonus-html-version">
+                        <h4 style="font-size: 1.15em;">✨ Bonus: Create a Visual Web Version</h4>
+
+                        <p>Your Word document is complete and professional. But what if you want to share your findings in a more dynamic, visually engaging format? Let's try something creative!</p>
+
+                        <p>You can use ChatGPT to transform your submission into a beautiful HTML web page — the kind of thing you could use for presentations, publish on a website, or share with stakeholders in a more engaging way.</p>
+
+                        <h4>Here's How</h4>
+                        <ol>
+                            <li>You should already have the QAMH Brand and Style Guide PDF from your workshop materials</li>
+                            <li>In your ChatGPT conversation, upload the <strong>QAMH Brand and Style Guide PDF</strong></li>
+                            <li>Use the prompt below</li>
+                        </ol>
+
+                        <div class="prompt-box" style="margin-bottom: 15px;">
+                            <h4>Web Version Prompt</h4>
+                            <div class="prompt-text">
+I've attached the full style guide of QAMH here. I would now like you to take the content from my text file and turn it into a beautifully formatted HTML page. Let's make this very visually appealing — you may take creative liberties here to emphasise interesting/key findings/recommendations as you see fit.
+                            </div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                        </div>
+
+                        <ol start="4">
+                            <li>ChatGPT will "think" for a little while because it's busy building code, but soon it will give you a HTML file to download. Download the file and open it (double click, or right click and choose "Open with [your web browser]")</li>
+                        </ol>
+
+                        <p>It might include visual elements, colour coding, highlighted key findings, or creative layouts that make the data pop. This is a great example of how AI can help you communicate the same content in completely different formats for different audiences.</p>
+
+                        <div class="info-box" style="margin-top: 15px;">
+                            <h4>Just for Fun!</h4>
+                            <p>This is purely for experimentation — your Word document is the official submission. But it shows how AI can help you repurpose content creatively for different contexts like websites, stakeholder briefings, or internal presentations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 8: Bonus Activities -->
+            <div class="tab-content" id="tab8">
+                <h2>Beyond the Report: Bonus Activities</h2>
+                
+                <p>Your policy submission is complete! Now explore other ways to communicate your findings using AI assistance.</p>
+
+                <h3>Create a Presentation</h3>
+
+                <div class="prompt-box">
+                    <h4>Presentation Outline</h4>
+                    <div class="prompt-text">
+Based on this policy submission, create a 5-slide presentation for QAMH leadership. For each slide, specify: slide title, key visual element (chart, image, or text layout), and talking points.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="prompt-box">
+                    <h4>Add Presenter Notes</h4>
+                    <div class="prompt-text">
+Generate presenter notes for each slide - what would I say when presenting this?
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3>Design Social Media Content</h3>
+
+                <div class="prompt-box">
+                    <h4>Social Posts</h4>
+                    <div class="prompt-text">
+Create 3 social media posts (suitable for LinkedIn or Twitter/X) that communicate key findings from this submission to a general audience. Make them engaging but evidence-based.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3>Enhance Your Visualizations</h3>
+
+                <div class="prompt-box">
+                    <h4>Visual Design Ideas</h4>
+                    <div class="prompt-text">
+Suggest a compelling data visualization that would make the rural/metro comparison more striking for a general audience.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="prompt-box">
+                    <h4>Infographic Concept</h4>
+                    <div class="prompt-text">
+Generate an infographic concept that summarizes our main recommendations in a visual, easy-to-digest format.
+                    </div>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                </div>
+
+                <div class="exploration-note">
+                    <strong>Keep experimenting!</strong> What else could you create from this work? Executive summary? Media release? Stakeholder briefing? Use your creativity!
+                </div>
+
+                <div class="info-box">
+                    <h4>Reflection</h4>
+                    <p>Think about what you've accomplished today:</p>
+                    <ul>
+                        <li>Conducted literature review with web search</li>
+                        <li>Analyzed quantitative survey data</li>
+                        <li>Created data visualizations</li>
+                        <li>Synthesized findings into clear themes</li>
+                        <li>Developed evidence-based recommendations</li>
+                        <li>Drafted a complete professional document</li>
+                        <li>...and potentially created presentations and communications too!</li>
+                    </ul>
+                    <p><strong>All tasks that used to take days, completed in a single session with AI partnership.</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        const navItems = document.querySelectorAll('.nav-item');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active class from all items
+                navItems.forEach(nav => nav.classList.remove('active'));
+                tabContents.forEach(tab => tab.classList.remove('active'));
+
+                // Add active class to clicked item
+                item.classList.add('active');
+                const tabId = item.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+
+                // Mark previous tabs as completed
+                let foundCurrent = false;
+                navItems.forEach(nav => {
+                    if (nav === item) {
+                        foundCurrent = true;
+                        nav.classList.remove('completed');
+                    } else if (!foundCurrent) {
+                        nav.classList.add('completed');
+                    } else {
+                        nav.classList.remove('completed');
+                    }
+                });
+
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+
+        // Toggle enhanced prompt
+        function toggleEnhancedPrompt(button) {
+            const reveal = button.closest('.prompt-box').querySelector('.enhanced-prompt-reveal');
+            reveal.classList.toggle('visible');
+            button.textContent = reveal.classList.contains('visible') ? 'Hide Enhanced Prompt' : 'Try a Better Prompt';
+        }
+
+        // Toggle explainer sections
+        function toggleExplainer(button) {
+            const reveal = button.nextElementSibling;
+            reveal.classList.toggle('visible');
+            const isVisible = reveal.classList.contains('visible');
+            button.textContent = isVisible ? 'Hide Explanation' : 'Why are we doing this?';
+        }
+
+        // Copy prompt functionality
+        function copyPrompt(button) {
+            // Find the nearest .prompt-text: check previous sibling, parent's previous sibling, or closest container
+            let promptBox = button.previousElementSibling;
+            if (!promptBox || !promptBox.classList.contains('prompt-text')) {
+                promptBox = button.parentElement.previousElementSibling;
+            }
+            if (!promptBox || !promptBox.classList.contains('prompt-text')) {
+                promptBox = button.closest('.enhanced-prompt-reveal, .prompt-box').querySelector('.prompt-text:last-of-type');
+            }
+            const text = promptBox.textContent.trim();
+
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.textContent;
+                button.textContent = '✓ Copied!';
+                button.style.backgroundColor = '#d57237';
+
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.backgroundColor = '';
+                }, 2000);
+            });
+        }
+
+        // Copy survey questions
+        function copySurveyQuestions() {
+            const questions = `Q1: I trust AI chatbots to provide accurate mental health information
+Q2: AI chatbots could be helpful for people who cannot access face-to-face services
+Q3: I would feel comfortable using an AI chatbot to discuss my own mental health concerns
+Q4: AI chatbots should only be used alongside human professionals, not as replacements
+Q5: I am concerned about privacy and data security
+Q6: AI chatbots could reduce stigma by providing anonymous support
+Q7: I worry that AI chatbots might give harmful advice in a mental health crisis
+Q8: AI chatbots could help people learn to manage mild anxiety or stress
+Q9: Mental health support from AI chatbots would be less valuable than from a human
+Q10: The government should regulate AI chatbots used for mental health support
+
+All responses use a 5-point Likert scale (1 = Strongly Disagree, 5 = Strongly Agree)`;
+
+            const button = document.querySelector('#survey-questions-text').parentElement.querySelector('.copy-btn');
+            navigator.clipboard.writeText(questions).then(() => {
+                const originalText = button.textContent;
+                button.textContent = '✓ Copied!';
+                button.style.backgroundColor = '#d57237';
+
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.backgroundColor = '';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
